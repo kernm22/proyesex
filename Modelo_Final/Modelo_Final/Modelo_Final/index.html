@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TM + Arduino (Local)</title>
+
+  <!-- ⭐ CSS LINDO CON GLASSMORPHISM ⭐ -->
+  <style>
+    :root {
+      --bg1: #f2f4f8;
+      --bg2: #e4e7ec;
+      --primary: #4a72ff;
+      --primary-dark: #3458d6;
+      --green: #2ecc71;
+      --green-dark: #239b56;
+      --radius: 14px;
+      --shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 35px 15px;
+      background: linear-gradient(160deg, var(--bg1), var(--bg2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #222;
+    }
+
+    h3 {
+      margin-top: 0;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #4a72ff, #6b5bff);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-align: center;
+    }
+
+    p.muted {
+      margin-top: 4px;
+      text-align: center;
+      color: #555;
+      background: rgba(255,255,255,0.4);
+      padding: 8px 15px;
+      border-radius: var(--radius);
+      backdrop-filter: blur(4px);
+      font-size: 14px;
+      box-shadow: var(--shadow);
+      max-width: 650px;
+    }
+
+    .card {
+      width: 95%;
+      max-width: 700px;
+      padding: 25px 20px;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+      animation: fadeIn 0.7s ease;
+    }
+
+    /* Animación suave */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botones */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      color: white;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      transition: 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    #btnStart {
+      background: var(--primary);
+    }
+    #btnStart:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    #btnConnect {
+      background: var(--green);
+    }
+    #btnConnect:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Webcam */
+    #webcam-container canvas {
+      display: block;
+      margin: 15px auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255,255,255,0.5);
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* Predicciones */
+    #label-container {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    #label-container div {
+      background: rgba(255,255,255,0.6);
+      padding: 8px 10px;
+      margin: 5px auto;
+      width: 80%;
+      border-radius: var(--radius);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h3>Teachable Machine + Arduino</h3>
+
+  <p class="muted">
+    Colocá <code>model.json</code>, <code>metadata.json</code> y <code>weights.bin</code> dentro de <code>tm_model/</code>.<br>
+    Abrí este archivo usando <b>Live Server</b>.
+  </p>
+
+  <div class="card">
+
+    <div class="buttons">
+      <button id="btnConnect">Conectar Arduino</button>
+      <button id="btnStart">Start</button>
+    </div>
+
+    <div id="webcam-container"></div>
+    <div id="label-container"></div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+  <script src="./js/app.js"></script>
+
+</body>
+</html>
